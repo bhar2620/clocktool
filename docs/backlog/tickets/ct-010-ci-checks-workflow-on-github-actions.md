@@ -1,7 +1,7 @@
 ---
 id: CT-010
 title: CI checks workflow on GitHub Actions
-status: In Review
+status: Done
 milestone: M1 Walking skeleton
 blocks: [CT-011]
 blocked_by: []
@@ -40,3 +40,6 @@ Groomed 2026-12-10 against main `69919d4`. All six definition-of-ready items met
 
 ## Progress
 2026-12-10. `.github/workflows/checks.yml` written: Windows runner, pnpm from `packageManager`, Node 22, Rust with clippy, cached tauri-driver and a WebView2-matched msedgedriver, then `pnpm verify`. Acceptance waits on the first run on GitHub.
+
+## Done
+2026-12-11. Checks run 48617875839 on windows-2022 passed the full pnpm verify: lint, typecheck, Vitest, 30 Rust tests and 18 real-app tests. ADR 0022 explains the runner image.
