@@ -18,7 +18,9 @@ permissions:
 jobs:
   verify:
     name: pnpm verify
-    runs-on: windows-latest
+    # windows-latest ships WebView2 158.0.4370.45, which drops the debugging flag the e2e
+    # driver needs; windows-2022 passes it through. ADR 0022, CI run 48614554219.
+    runs-on: windows-2022
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7

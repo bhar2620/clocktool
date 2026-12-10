@@ -1,9 +1,8 @@
-# TEMPORARY(CT-010): find out why WebView2 opens no debugging port on the runner.
+# Manual diagnostic for ADR 0022: does WebView2 on each runner image accept the debugging flag?
 name: WebView2 probe
 
 on:
-  push:
-    branches: [steel-thread]
+  workflow_dispatch:
 
 jobs:
   probe:
