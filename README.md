@@ -1,24 +1,74 @@
 # ClockTool
 
-A Product of Antarya Technologies.
+**A Product of Antarya Technologies.**
 
-ClockTool is a small Windows app that starts with Windows and sits in the tray. Keep several named countdown timers that alert you with a notification and a chime, and add world clocks for the cities you care about. Everything stays on your PC.
+ClockTool is a small, quiet Windows app for named countdown timers and world clocks. It starts with Windows, waits in the system tray, and alerts you with a notification and a chime when a timer finishes, even when its window is closed. Everything stays on your PC: no account, no cloud, no tracking.
+
+[**Download the latest release**](https://github.com/bhar2620/clocktool/releases/latest)
+
+![ClockTool main window with four timers and four world clocks](docs/images/main-window.png)
+
+## Features
+
+**Named timers**
+- Keep as many timers as you like, each with its own name, such as Tea, Laundry or Stretch break.
+- Start, pause, resume, reset and delete each one. Several can run at once.
+- When a timer ends you get a Windows notification with its name and a chime, even with the window hidden in the tray. ClockTool plays the chime itself, so Focus assist does not silence it.
+- Timers survive a restart. A timer that ended while your PC was off tells you when it finished.
+
+**World clocks**
+- Search more than 6,000 cities offline and add a clock for each place you care about.
+- Each clock shows the local time, the difference from your time, and the weekday when it differs from yours.
+- Removing a clock can be undone for 5 seconds.
+
+**Always there, never in the way**
+- Starts with Windows straight into the tray. Turn this off with "Start with Windows" in the tray menu.
+- Closing the window hides it to the tray. "Quit ClockTool" lives in the tray menu.
+- Follows your Windows 12 or 24 hour clock setting.
+- Works in a small window too: below 900 pixels wide, Timers and Clocks become tabs.
+
+| Add a world clock | Compact window |
+|---|---|
+| ![Searching for a city to add as a world clock](docs/images/add-clock.png) | ![ClockTool in a narrow window with Timers and Clocks tabs](docs/images/compact-window.png) |
 
 ## Install
-Download the latest `ClockTool_x.y.z_x64-setup.exe` from the Releases page and run it. It installs for your user only and needs no admin rights.
 
-The installer is not code-signed yet, so Windows SmartScreen may warn on first run. Choose More info, then Run anyway.
+1. Open the [latest release](https://github.com/bhar2620/clocktool/releases/latest) and download the file ending in `_x64-setup.exe`.
+2. Run it. It installs for your Windows user only and needs no admin rights.
+3. ClockTool opens, and from then on starts with Windows in the tray.
 
-## Develop
-Requirements: Windows 10 or 11, Node 22, pnpm, Rust stable with the MSVC toolchain, and Visual Studio C++ build tools.
+The installer is not code-signed yet, so Windows SmartScreen may say it protected your PC. Choose **More info**, then **Run anyway**.
+
+Requirements: Windows 10 or 11, 64-bit. ClockTool uses the Microsoft Edge WebView2 runtime, which ships with Windows 11 and current Windows 10. If it is missing, the installer downloads it, which needs an internet connection.
+
+### Update or uninstall
+- To update, run the newer installer. Your timers and clocks are kept.
+- To uninstall, open Windows Settings, then Apps, then Installed apps, and choose ClockTool.
+
+### Where your data lives
+Timers and clocks are saved in one file, `%APPDATA%\com.antarya.clocktool\clocktool.json`. Nothing is sent anywhere.
+
+## Build from source
+
+Requirements: Windows 10 or 11, Node 22, pnpm 11, Rust stable with the MSVC toolchain, and the Visual Studio C++ build tools with a Windows SDK.
 
 ```
 pnpm install
-pnpm develop
-pnpm verify
+pnpm develop        # run the app with hot reload; its data goes to tmp/data/
+pnpm verify         # lint, type check, unit tests and end-to-end tests
+pnpm tauri build    # build the installer into src-tauri/target/release/bundle/nsis/
 ```
 
-Project rules, commands and architecture: `CLAUDE.md`. Decisions: `docs/decisions/`.
+The end-to-end tests drive the real app with WebdriverIO and tauri-driver. They need `tauri-driver.exe` and an `msedgedriver.exe` matching your WebView2 version in `~/.cargo/bin`.
+
+Built with Tauri 2, React 19, TypeScript, Tailwind CSS and Rust. The Rust core owns all timing, so alerts stay on time while the window is hidden. Project rules and architecture are in `CLAUDE.md`, and every technical decision is recorded in `docs/decisions/`.
+
+## Releases
+
+Pushing a version tag such as `v0.1.0` runs every check on GitHub Actions, builds the installer and publishes it as a GitHub Release. The tag must match the version in `src-tauri/tauri.conf.json`.
 
 ## Credits
-City data from [GeoNames](https://www.geonames.org/), licensed under CC BY 4.0.
+
+City data from [GeoNames](https://www.geonames.org/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Copyright Antarya Technologies. All rights reserved.
