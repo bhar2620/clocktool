@@ -1,0 +1,48 @@
+# TEMPORARY(CT-010): find out why WebView2 opens no debugging port on the runner.
+name: WebView2 probe
+
+on:
+  push:
+    branches: [steel-thread]
+
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [windows-latest, windows-2022]
+    runs-on: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: pnpm install --frozen-lockfile
+      - name: Probe
+        shell: pwsh
+        run: |
+          pnpm tauri build --debug --no-bundle
+          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--remote-debugging-port=9222"
+          $env:CLOCKTOOL_DATA_DIR = Join-Path $env:RUNNER_TEMP "diagnose"
+          $process = Start-Process src-tauri\target\debug\clocktool.exe -PassThru
+          Start-Sleep -Seconds 20
+          "--- webview processes and command lines"
+          Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" | ForEach-Object { "$($_.ProcessId) $($_.CommandLine)" }
+          "--- devtools endpoint"
+          try { Invoke-RestMethod http://127.0.0.1:9222/json/version | Format-List } catch { "no devtools endpoint: $($_.Exception.Message)" }
+          "--- listening ports of webview processes"
+          $ids = (Get-Process msedgewebview2 -ErrorAction SilentlyContinue).Id
+          Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $ids -contains $_.OwningProcess } | Format-Table LocalAddress, LocalPort, OwningProcess -AutoSize
+          "--- Edge policies"
+          foreach ($root in "HKLM:\SOFTWARE\Policies\Microsoft\Edge", "HKCU:\SOFTWARE\Policies\Microsoft\Edge", "HKLM:\SOFTWARE\WOW6432Node\Policies\Microsoft\Edge") {
+            if (Test-Path $root) { "[$root]"; Get-ChildItem $root -Recurse -ErrorAction SilentlyContinue | ForEach-Object { $_.Name; $_.GetValueNames() | ForEach-Object { "  $_" } }; (Get-Item $root).GetValueNames() | ForEach-Object { "  $_ = $((Get-ItemProperty $root).$_)" } } else { "[$root] missing" }
+          }
+          "--- WebView2 runtime"
+          Get-ChildItem "C:\Program Files (x86)\Microsoft\EdgeWebView\Application" -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name
+          Stop-Process -Id $process.Id -ErrorAction SilentlyContinue
