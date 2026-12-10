@@ -24,7 +24,7 @@ const fullWordReplacements = {
 };
 
 export default tseslint.config(
-  { ignores: ["dist/**", "src-tauri/**", "node_modules/**", "coverage/**"] },
+  { ignores: ["dist/**", "src-tauri/**", "node_modules/**", "coverage/**", ".claude/**"] },
 
   js.configs.recommended,
   ...tseslint.configs.recommended,

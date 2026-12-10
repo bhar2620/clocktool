@@ -1,7 +1,7 @@
 ---
 id: CT-001
 title: App shell with branded layout and empty states
-status: Ready
+status: Done
 milestone: M1 Walking skeleton
 blocks: [CT-003, CT-008, CT-009]
 blocked_by: []
@@ -23,11 +23,11 @@ As a user, I open ClockTool and see a clean white window with a Timers section, 
 - Replace `e2e/specs/smoke.e2e.js` with `e2e/specs/shell.e2e.js`.
 
 ## Acceptance criteria
-- [ ] At 1120 by 720 both sections show side by side with their empty states.
-- [ ] At 380 by 560 the Timers and Clocks tabs show, and switching tabs swaps the section.
-- [ ] The footer text is exactly `A Product of Antarya Technologies`.
-- [ ] End-to-end test checks the three points above against the real app.
-- [ ] `pnpm verify` passes.
+- [x] At 1120 by 720 both sections show side by side with their empty states.
+- [x] At 380 by 560 the Timers and Clocks tabs show, and switching tabs swaps the section.
+- [x] The footer text is exactly `A Product of Antarya Technologies`.
+- [x] End-to-end test checks the three points above against the real app.
+- [x] `pnpm verify` passes.
 
 ## Design source
 - Mockups: https://claude.ai/artifact/SRnvBPBRteYdSSjLZisA6u, Boards Main window wide, Minimum size, States (first launch)
@@ -43,3 +43,6 @@ One session: layout, Tailwind setup and one e2e spec.
 
 ## Ready check
 Groomed 2026-12-10 against main `69919d4`. All six definition-of-ready items met.
+
+## Done
+2026-12-10. `pnpm verify` passes with 4 end-to-end tests in `e2e/specs/shell.e2e.js`. A mutation that kept both panels visible when narrow made the tab test fail. Screenshots at 1120 by 720 and 380 by 560 checked by eye.

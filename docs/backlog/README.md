@@ -4,7 +4,7 @@ Statuses and readiness: `docs/kickoff/definition-of-ready.md`. Project: `project
 
 | Id | Title | Status | Milestone | Blocks | Blocked by |
 |---|---|---|---|---|---|
-| [CT-001](tickets/ct-001-app-shell-with-branded-layout-and-empty-states.md) | App shell with branded layout and empty states | Ready | M1 Walking skeleton | CT-003, CT-008, CT-009 | none |
+| [CT-001](tickets/ct-001-app-shell-with-branded-layout-and-empty-states.md) | App shell with branded layout and empty states | Done | M1 Walking skeleton | CT-003, CT-008, CT-009 | none |
 | [CT-002](tickets/ct-002-data-folder-and-json-store-with-schema-version.md) | Data folder and JSON store with schema version | Ready | M1 Walking skeleton | CT-003, CT-008 | none |
 | [CT-003](tickets/ct-003-add-list-and-delete-named-timers.md) | Add, list and delete named timers | Backlog | M2 Timers | CT-004 | CT-001, CT-002 |
 | [CT-004](tickets/ct-004-start-pause-resume-and-reset-with-live-countdown.md) | Start, pause, resume and reset with live countdown | Backlog | M2 Timers | CT-005, CT-006 | CT-003 |

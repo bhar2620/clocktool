@@ -20,6 +20,8 @@ function closeTauriDriver() {
 }
 
 export const config = {
+  // Warnings and errors only; INFO dumps the source of every injected script.
+  logLevel: "warn",
   host: "127.0.0.1",
   port: 4444,
   specs: ["./specs/**/*.e2e.js"],

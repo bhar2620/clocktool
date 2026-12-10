@@ -22,3 +22,6 @@ Thumbs.db
 # local secrets
 .env
 .env.*
+
+# Worktrees for parallel sessions
+.claude/worktrees/

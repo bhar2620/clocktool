@@ -1,49 +1,39 @@
 import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import { invoke } from "@tauri-apps/api/core";
+import { AppFooter } from "./components/app-footer";
+import { EmptyState } from "./components/empty-state";
+import { SectionPanel } from "./components/section-panel";
+import { SectionTabs, type SectionName } from "./components/section-tabs";
 import "./app.css";
 
 export function App() {
-  const [greetMessage, setGreetMessage] = useState("");
-  const [name, setName] = useState("");
-
-  async function greet() {
-    // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    setGreetMessage(await invoke("greet", { name }));
-  }
+  const [activeSection, setActiveSection] = useState<SectionName>("timers");
 
   return (
-    <main className="container">
-      <h1>Welcome to Tauri + React</h1>
+    <div className="flex h-full flex-col">
+      <header className="flex items-center px-6 pt-5 pb-3">
+        <h1 className="text-xl font-semibold tracking-tight">ClockTool</h1>
+      </header>
 
-      <div className="row">
-        <a href="https://vite.dev" target="_blank">
-          <img src="/vite.svg" className="logo vite" alt="Vite logo" />
-        </a>
-        <a href="https://tauri.app" target="_blank">
-          <img src="/tauri.svg" className="logo tauri" alt="Tauri logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <p>Click on the Tauri, Vite, and React logos to learn more.</p>
+      <SectionTabs active={activeSection} onSelect={setActiveSection} />
 
-      <form
-        className="row"
-        onSubmit={(event) => {
-          event.preventDefault();
-          greet().catch((error: unknown) => console.error("greet failed", error));
-        }}
-      >
-        <input
-          id="greet-input"
-          onChange={(event) => setName(event.currentTarget.value)}
-          placeholder="Enter a name..."
-        />
-        <button type="submit">Greet</button>
-      </form>
-      <p>{greetMessage}</p>
-    </main>
+      <main className="grid min-h-0 flex-1 grid-cols-1 wide:grid-cols-2 wide:divide-x wide:divide-line">
+        <SectionPanel title="Timers" isVisibleWhenNarrow={activeSection === "timers"}>
+          <EmptyState
+            title="No timers yet"
+            hint="Add a named timer. It alerts you even when ClockTool is hidden in the tray."
+            actionLabel="Add timer"
+          />
+        </SectionPanel>
+        <SectionPanel title="World clocks" isVisibleWhenNarrow={activeSection === "clocks"}>
+          <EmptyState
+            title="No world clocks"
+            hint="Add a city to see its local time next to yours."
+            actionLabel="Add clock"
+          />
+        </SectionPanel>
+      </main>
+
+      <AppFooter />
+    </div>
   );
 }
