@@ -25,11 +25,11 @@ function noteSample(note, timeSeconds) {
 
 const sampleCount = Math.round(sampleRate * durationSeconds);
 const pcm = Buffer.alloc(sampleCount * 2);
-for (let i = 0; i < sampleCount; i++) {
-  const timeSeconds = i / sampleRate;
+for (let sampleIndex = 0; sampleIndex < sampleCount; sampleIndex++) {
+  const timeSeconds = sampleIndex / sampleRate;
   const mixed = notes.reduce((sum, note) => sum + noteSample(note, timeSeconds), 0) * 0.32;
   const clamped = Math.max(-1, Math.min(1, mixed));
-  pcm.writeInt16LE(Math.round(clamped * 32_767), i * 2);
+  pcm.writeInt16LE(Math.round(clamped * 32_767), sampleIndex * 2);
 }
 
 const header = Buffer.alloc(44);

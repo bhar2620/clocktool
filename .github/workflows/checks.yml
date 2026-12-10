@@ -66,17 +66,18 @@ jobs:
           pnpm tauri build --debug --no-bundle
           $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--remote-debugging-port=9222"
           $env:CLOCKTOOL_DATA_DIR = Join-Path $env:RUNNER_TEMP "diagnose"
-          $process = Start-Process src-tauri\target\debug\clocktool.exe -PassThru -RedirectStandardError diagnose-error.txt -RedirectStandardOutput diagnose-output.txt
-          Start-Sleep -Seconds 20
-          "still running: $(-not $process.HasExited)"
-          if ($process.HasExited) { "exit code: $($process.ExitCode)" }
-          try { Invoke-RestMethod http://127.0.0.1:9222/json/version | Format-List } catch { "no devtools endpoint: $_" }
-          Get-Content diagnose-error.txt, diagnose-output.txt -ErrorAction SilentlyContinue
-          Get-ChildItem $env:CLOCKTOOL_DATA_DIR -Recurse -ErrorAction SilentlyContinue | Select-Object -First 10 FullName
+          $process = Start-Process src-tauri\target\debug\clocktool.exe -PassThru
+          foreach ($second in 5, 15, 45) {
+            Start-Sleep -Seconds 5
+            "--- after about $second seconds"
+            Get-Process | Where-Object { $_.ProcessName -match "clocktool|msedgewebview2" } | Format-Table Id, ProcessName, StartTime -AutoSize
+            try { Invoke-RestMethod http://127.0.0.1:9222/json/version | Format-List } catch { "no devtools endpoint" }
+          }
+          Get-ChildItem (Join-Path $env:LOCALAPPDATA "com.antarya.clocktool") -ErrorAction SilentlyContinue | Select-Object FullName
+          Get-ChildItem "C:\Program Files (x86)\Microsoft\EdgeWebView\Application" -ErrorAction SilentlyContinue | Select-Object Name
+          Get-ItemProperty "HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\*" -ErrorAction SilentlyContinue
+          Get-ChildItem Env: | Where-Object { $_.Name -match "WEBVIEW2|EDGE" } | Format-Table -AutoSize
           Get-Content (Join-Path $env:CLOCKTOOL_DATA_DIR "logs\clocktool.log") -ErrorAction SilentlyContinue
-          Get-WinEvent -LogName Application -MaxEvents 30 | Where-Object { $_.LevelDisplayName -eq "Error" } | Format-List TimeCreated, ProviderName, Message
-          Get-ItemProperty "HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" -ErrorAction SilentlyContinue | Select-Object pv
-          query user 2>&1
           Stop-Process -Id $process.Id -ErrorAction SilentlyContinue
 
       - name: Verify
