@@ -14,6 +14,9 @@ describe("After a restart", () => {
     await addTimer("Kettle", { seconds: "2" });
     // Started last, so it ends while the app is closed.
     await timerButton("Kettle", "Start").click();
+    // The Pause button appears only after the core has saved the start, so
+    // quitting before it shows can lose the start on a slow machine.
+    await timerButton("Kettle", "Pause").waitForDisplayed();
 
     // Quit the app, keep it closed past Kettle's end time, then launch it again.
     await browser.deleteSession();
