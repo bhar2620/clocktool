@@ -45,6 +45,7 @@ export function AddTimerDialog({ run, onClose }: AddTimerDialogProperties) {
           Name
           <input
             name="timer-name"
+            autoComplete="off"
             className={inputClass}
             value={form.name}
             maxLength={60}
@@ -61,6 +62,7 @@ export function AddTimerDialog({ run, onClose }: AddTimerDialogProperties) {
               <label key={part.key} className="flex flex-col gap-1 text-xs text-muted">
                 <input
                   name={`timer-${part.key}`}
+                  autoComplete="off"
                   inputMode="numeric"
                   className={`${inputClass} text-right tabular-nums`}
                   value={form[part.key]}

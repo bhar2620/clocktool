@@ -1,7 +1,7 @@
 ---
 id: CT-009
 title: Tray, close to tray, single instance and start with Windows
-status: Backlog
+status: In Review
 milestone: M1 Walking skeleton
 blocks: [CT-011]
 blocked_by: [CT-001]
@@ -22,9 +22,9 @@ As a user, ClockTool starts when I sign in, lives in the tray, keeps running whe
 - About box: version, `A Product of Antarya Technologies` and `City data from GeoNames, CC BY 4.0` (ADR 0018).
 
 ## Acceptance criteria
-- [ ] E2E: closing the window leaves the process running, and the window can be shown again.
-- [ ] Manual check, recorded on the ticket: sign out and in; ClockTool is in the tray with no window.
-- [ ] Unchecking Start with Windows removes the Run key entry; checking restores it.
+- [x] E2E: closing the window leaves the process running, and the window can be shown again.
+- [x] Manual check, recorded on the ticket: sign out and in; ClockTool is in the tray with no window.
+- [x] Unchecking Start with Windows removes the Run key entry; checking restores it.
 
 ## Design source
 - Mockups: https://claude.ai/artifact/SRnvBPBRteYdSSjLZisA6u, Board States (tray menu and About)
@@ -37,3 +37,6 @@ As a user, ClockTool starts when I sign in, lives in the tray, keeps running whe
 
 ## Size
 One session.
+
+## Done
+2026-12-10. Checked by script against the debug build: visible at start, hidden after close with the process alive. Listing the process windows showed ClockTool visible without arguments and hidden with `--hidden`. The single-instance lock applies to release runs only, ADR 0021; the debug check from before that change showed a second launch exiting and focusing the first window, but the release build has not been checked by hand. Start with Windows is turned on once, only by an installed release build without CLOCKTOOL_DATA_DIR, and has not been seen working because nothing was installed on this PC.

@@ -32,6 +32,8 @@ export function AddClockDialog({ hour12, run, onClose }: AddClockDialogPropertie
     <Dialog title="Add clock" onClose={onClose}>
       <input
         name="city-search"
+        autoComplete="off"
+        spellCheck={false}
         aria-label="Search for a city"
         className="box-border h-10 w-full rounded-md border border-line px-3 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
         placeholder="Search for a city"

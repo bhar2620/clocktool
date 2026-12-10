@@ -1,6 +1,6 @@
 # 0005. Storage: JSON via the Tauri store plugin
 
-Status: Accepted
+Status: Superseded by 0019
 Date: 2026-12-10
 
 ## Context

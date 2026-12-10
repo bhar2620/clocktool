@@ -95,7 +95,7 @@ export default tseslint.config(
   {
     files: ["e2e/**/*.js"],
     languageOptions: {
-      globals: { ...globals.mocha, browser: "readonly", $: "readonly", expect: "readonly" },
+      globals: { ...globals.mocha, browser: "readonly", $: "readonly", $$: "readonly", expect: "readonly" },
     },
   },
 );

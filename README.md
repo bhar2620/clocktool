@@ -14,8 +14,11 @@ Requirements: Windows 10 or 11, Node 22, pnpm, Rust stable with the MSVC toolcha
 
 ```
 pnpm install
-pnpm tauri dev
+pnpm develop
 pnpm verify
 ```
 
 Project rules, commands and architecture: `CLAUDE.md`. Decisions: `docs/decisions/`.
+
+## Credits
+City data from [GeoNames](https://www.geonames.org/), licensed under CC BY 4.0.

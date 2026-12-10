@@ -6,7 +6,7 @@
 | 0002 | [Styling: Tailwind CSS only](0002-styling-tailwind-only.md) | Accepted |
 | 0003 | [Package manager: pnpm](0003-package-manager-pnpm.md) | Accepted |
 | 0004 | [Release: unsigned NSIS installer on GitHub Releases](0004-release-github-releases.md) | Accepted |
-| 0005 | [Storage: JSON via the Tauri store plugin](0005-storage-tauri-store-json.md) | Accepted |
+| 0005 | [Storage: JSON via the Tauri store plugin](0005-storage-tauri-store-json.md) | Superseded by 0019 |
 | 0006 | [Timer engine lives in Rust and checks the wall clock every second](0006-timer-engine-in-rust.md) | Accepted |
 | 0007 | [World clock cities: bundled offline list](0007-city-data-bundled.md) | Accepted |
 | 0008 | [Unit tests: Vitest and cargo test](0008-unit-tests-vitest-cargo.md) | Accepted |
@@ -20,3 +20,7 @@
 | 0016 | [12 or 24 hour format read from Windows](0016-time-format-from-windows.md) | Accepted |
 | 0017 | [Code conventions enforced by lint](0017-code-conventions-enforced-by-lint.md) | Accepted |
 | 0018 | [City dataset: GeoNames, population 100,000 and above](0018-city-dataset-geonames.md) | Accepted |
+| 0019 | [Save data with serde_json in the Rust core](0019-store-serde-json-in-rust.md) | Accepted |
+| 0020 | [Chime through Windows PlaySound](0020-chime-through-playsound.md) | Accepted |
+| 0021 | [Isolated runs skip the lock and use their own WebView2 profile](0021-isolated-runs-skip-lock-and-own-webview-profile.md) | Accepted |
+| 0022 | [Run the Checks workflow on windows-2022](0022-ci-checks-runner-image.md) | Accepted |

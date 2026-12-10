@@ -1,7 +1,7 @@
 ---
 id: CT-003
 title: Add, list and delete named timers
-status: Backlog
+status: Done
 milestone: M2 Timers
 blocks: [CT-004]
 blocked_by: [CT-001, CT-002]
@@ -21,10 +21,10 @@ As a user, I add a timer named Tea for 4 minutes, see it in my list, and can del
 - Delete asks in the app, never a browser dialog (S3 AC5).
 
 ## Acceptance criteria
-- [ ] E2E: add Tea 0:04:00, it appears idle showing 4:00; reload the window, it is still there.
-- [ ] E2E: zero duration shows the error and adds nothing.
-- [ ] E2E: delete with confirm removes it; Keep leaves it.
-- [ ] cargo test: `create_timer` rejects empty names, names over 40 characters and out-of-range durations.
+- [x] E2E: add Tea 0:04:00, it appears idle showing 4:00; reload the window, it is still there.
+- [x] E2E: zero duration shows the error and adds nothing.
+- [x] E2E: delete with confirm removes it; Keep leaves it.
+- [x] cargo test: `create_timer` rejects empty names, names over 40 characters and out-of-range durations.
 
 ## Design source
 - Mockups: https://claude.ai/artifact/SRnvBPBRteYdSSjLZisA6u, Boards Add timer, with error; Minimum size (delete confirm)
@@ -37,3 +37,6 @@ As a user, I add a timer named Tea for 4 minutes, see it in my list, and can del
 
 ## Size
 One session.
+
+## Done
+2026-12-10. e2e/specs/timers.e2e.js: add Tea 4:00 survives a reload, zero duration is refused, delete needs a confirm. cargo tests reject empty, 41 character and out of range input.

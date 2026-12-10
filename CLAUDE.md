@@ -11,7 +11,7 @@ Steel thread: install from a GitHub Release, ClockTool starts at sign-in into th
 - Tauri 2 with React 19 and TypeScript, Rust core: ADR 0001
 - Tailwind only, hand-built components: ADR 0002
 - pnpm, single package with `src/` and `src-tauri/`: ADRs 0003, 0011
-- JSON store in AppData via the Tauri store plugin: ADR 0005
+- One JSON file in AppData, saved atomically by the Rust core with serde_json: ADR 0019
 - Unsigned per-user NSIS installer on GitHub Releases, built by GitHub Actions: ADRs 0004, 0010
 - Tests: Vitest, cargo test, WebdriverIO with tauri-driver: ADRs 0008, 0009
 
@@ -28,6 +28,8 @@ All decisions: `docs/decisions/README.md`.
 | Unit tests, UI | `pnpm test` |
 | Unit tests, Rust | `pnpm test:rust` |
 | End-to-end, real app | `pnpm test:e2e` |
+| Dev app with hot reload, data in `tmp/data/<worktree>` | `pnpm develop` |
+| Rebuild the offline city list from GeoNames | `node scripts/build-cities.mjs` |
 
 Verify with: `pnpm verify`
 
@@ -58,7 +60,7 @@ Each one is enforced by `pnpm lint` or `pnpm typecheck`. Details and rule names:
 - The core validates every command again; never trust UI input.
 - Close hides to the tray; Quit lives in the tray menu: ADR 0013.
 - There are no accounts. Isolation is per Windows user through `%APPDATA%`.
-- Dev and test data never touch real data: dev builds use `com.antarya.clocktool.dev`, `CLOCKTOOL_DATA_DIR` overrides the folder, `tmp/data/<worktree>` in dev, and a fresh temp folder for each end-to-end run: ADR 0012.
+- Dev and test data never touch real data: dev builds keep data in `com.antarya.clocktool.dev`, `CLOCKTOOL_DATA_DIR` overrides the folder, `pnpm develop` uses `tmp/data/<worktree>`, and each end-to-end run gets a fresh temp folder: ADR 0012. Dev builds and override runs also skip the single-instance lock and keep their WebView2 profile in the data folder: ADR 0021.
 
 ## UI rules from the mockups
 - White background, ink `#15181c`, accent cobalt `#2448b8`, done amber `#b45309`, danger `#b42318`. Inter with tabular digits; large times in weight 300.
@@ -82,7 +84,4 @@ Each one is enforced by `pnpm lint` or `pnpm typecheck`. Details and rule names:
 
 ## Unverified
 Not yet run in this repo:
-- `pnpm tauri dev`, the dev app with hot reload
-- `pnpm tauri build`, the release NSIS installer
 - The GitHub Actions workflow and the release on a `v*` tag
-- The dev identifier and `CLOCKTOOL_DATA_DIR` handling, which are not built yet

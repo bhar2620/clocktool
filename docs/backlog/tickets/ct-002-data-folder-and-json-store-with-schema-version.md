@@ -1,7 +1,7 @@
 ---
 id: CT-002
 title: Data folder and JSON store with schema version
-status: Ready
+status: Done
 milestone: M1 Walking skeleton
 blocks: [CT-003, CT-008]
 blocked_by: []
@@ -22,9 +22,9 @@ As a user, my timers and clocks are saved in my own AppData folder and survive a
 - Dev script sets `CLOCKTOOL_DATA_DIR` to `tmp/data/<worktree folder name>`.
 
 ## Acceptance criteria
-- [ ] cargo tests: round trip save and load; missing file gives empty state; corrupt file is renamed and gives empty state; schemaVersion is written.
-- [ ] End-to-end run writes only inside its temp `CLOCKTOOL_DATA_DIR`; a check after the run finds no `clocktool.json` in the real AppData folder.
-- [ ] `pnpm verify` passes.
+- [x] cargo tests: round trip save and load; missing file gives empty state; corrupt file is renamed and gives empty state; schemaVersion is written.
+- [x] End-to-end run writes only inside its temp `CLOCKTOOL_DATA_DIR`; a check after the run finds no `clocktool.json` in the real AppData folder.
+- [x] `pnpm verify` passes.
 
 ## Design source
 - Mockups: https://claude.ai/artifact/SRnvBPBRteYdSSjLZisA6u, Architecture page, sections What is saved and Boundaries and isolation
@@ -40,3 +40,6 @@ One session: two Rust modules and their tests.
 
 ## Ready check
 Groomed 2026-12-10 against main `69919d4`. All six definition-of-ready items met.
+
+## Done
+2026-12-10. cargo tests cover round trip, missing file, corrupt file moved aside, schemaVersion, and the data folder choice. After the e2e run no clocktool.json existed in %APPDATA%\com.antarya.clocktool or its .dev sibling. Saving uses serde_json instead of the store plugin: ADR 0019. `pnpm develop` puts dev data in tmp/data/<worktree>. Dev builds and override runs skip the single-instance lock and keep their WebView2 profile in the data folder: ADR 0021. An end-to-end run passed with another ClockTool copy running, which failed before that change.
