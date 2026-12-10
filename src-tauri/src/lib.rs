@@ -22,8 +22,11 @@ pub const HIDDEN_ARGUMENT: &str = "--hidden";
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() -> tauri::Result<()> {
-    tauri::Builder::default()
-        .plugin(tauri_plugin_single_instance::init(|app, _arguments, _folder| tray::show_main(app)))
+    let mut builder = tauri::Builder::default();
+    if !is_isolated() {
+        builder = builder.plugin(tauri_plugin_single_instance::init(|app, _arguments, _folder| tray::show_main(app)));
+    }
+    builder
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_autostart::init(MacosLauncher::LaunchAgent, Some(vec![HIDDEN_ARGUMENT])))
@@ -68,12 +71,30 @@ fn setup(app: &mut App) -> Result<(), String> {
     app.manage(AppState::new(data, path, hour12));
     notifier::announce(&handle, &missed, Moment::WhileClosed, hour12);
 
+    create_main_window(&handle, &folder).map_err(|error| error.to_string())?;
     tray::build(&handle).map_err(|error| error.to_string())?;
     engine::spawn(handle.clone());
     if !std::env::args().any(|argument| argument == HIDDEN_ARGUMENT) {
         tray::show_main(&handle);
     }
     Ok(())
+}
+
+fn is_isolated() -> bool {
+    data_folder::is_isolated(cfg!(debug_assertions), data_folder::has_override())
+}
+
+/// The window is declared with `create: false` so an isolated run can give WebView2 its own
+/// profile folder; sharing one with an installed copy makes the second WebView2 fail to start.
+fn create_main_window(app: &AppHandle, folder: &std::path::Path) -> tauri::Result<()> {
+    let Some(configuration) = app.config().app.windows.first() else {
+        return Ok(());
+    };
+    let mut builder = tauri::WebviewWindowBuilder::from_config(app, configuration)?;
+    if let Some(profile) = data_folder::webview_folder(folder, is_isolated()) {
+        builder = builder.data_directory(profile);
+    }
+    builder.build().map(|_| ())
 }
 
 fn start_logging(app: &AppHandle, folder: &std::path::Path) -> Result<(), String> {
