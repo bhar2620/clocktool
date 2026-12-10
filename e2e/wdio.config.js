@@ -56,7 +56,8 @@ export const config = {
 
   beforeSession: () => {
     process.env.CLOCKTOOL_DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "clocktool-e2e-"));
-    const cargoBin = path.resolve(os.homedir(), ".cargo", "bin");
+    const cargoHome = process.env.CARGO_HOME ?? path.resolve(os.homedir(), ".cargo");
+    const cargoBin = path.join(cargoHome, "bin");
     const nativeDriver = path.join(cargoBin, "msedgedriver.exe");
     tauriDriver = spawn(path.join(cargoBin, "tauri-driver.exe"), ["--native-driver", nativeDriver], {
       stdio: [null, process.stdout, process.stderr],

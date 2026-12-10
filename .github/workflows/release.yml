@@ -1,0 +1,63 @@
+# A v* tag builds the per-user NSIS installer and publishes it as a GitHub Release (ADR 0004).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: ./.github/workflows/checks.yml
+
+  release:
+    name: Build installer and publish release
+    needs: verify
+    runs-on: windows-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      # The tag must name the version the app reports, or friends would install a mislabelled build.
+      - name: Check tag matches app version
+        shell: pwsh
+        run: |
+          $appVersion = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          if ("v$appVersion" -ne $env:GITHUB_REF_NAME) {
+            Write-Error "Tag $env:GITHUB_REF_NAME does not match app version v$appVersion"
+            exit 1
+          }
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: ClockTool v__VERSION__
+          prerelease: ${{ startsWith(github.ref_name, 'v0.0.') }}
+          releaseBody: |
+            ClockTool, a Product of Antarya Technologies.
+
+            Download the file ending in `_x64-setup.exe` below and run it. It installs for your Windows user only and needs no admin rights.
+
+            The installer is not code-signed yet, so Windows SmartScreen may say it protected your PC. Choose **More info**, then **Run anyway**.

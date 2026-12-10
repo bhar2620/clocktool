@@ -1,0 +1,61 @@
+# CT-010: every push and pull request runs the full pnpm verify on Windows (ADR 0010).
+name: Checks
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  # The release workflow calls this first, so nothing ships without a green verify.
+  workflow_call:
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: pnpm verify
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      # Caches src-tauri/target and ~/.cargo/bin, so the driver installs below are quick after the first run.
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install tauri-driver
+        run: cargo install tauri-driver --locked
+
+      # msedgedriver must match the runner's WebView2 exactly; the tool downloads the matching one
+      # into the folder it runs from, which is where e2e/wdio.config.js looks for it.
+      - name: Install matching msedgedriver
+        shell: pwsh
+        run: |
+          cargo install --git https://github.com/chippers/msedgedriver-tool
+          $cargoBin = Join-Path ($env:CARGO_HOME ?? (Join-Path $HOME ".cargo")) "bin"
+          Push-Location $cargoBin
+          & (Join-Path $cargoBin "msedgedriver-tool.exe")
+          Pop-Location
+          Get-Item (Join-Path $cargoBin "msedgedriver.exe")
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify
+        run: pnpm verify

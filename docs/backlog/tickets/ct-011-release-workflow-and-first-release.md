@@ -35,3 +35,6 @@ As a friend, I download the ClockTool installer from the GitHub Releases page, i
 
 ## Size
 One session after its blockers are Done.
+
+## Progress
+2026-12-10. `.github/workflows/release.yml` exists from kickoff phase 11: a `v*` tag reruns Checks, fails if the tag differs from the app version, and publishes the NSIS installer with tauri-action. Tags `v0.0.x` are marked prerelease. The app is at 0.0.1 for the skeleton release; this ticket raises it to 0.1.0. A local `pnpm tauri build` produced `ClockTool_0.0.1_x64-setup.exe`, 1.65 MiB, with Publisher Antarya Technologies in the uninstall registry key.
