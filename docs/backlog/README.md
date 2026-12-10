@@ -12,6 +12,6 @@ Statuses and readiness: `docs/kickoff/definition-of-ready.md`. Project: `project
 | [CT-006](tickets/ct-006-timers-survive-quit-and-restart.md) | Timers survive quit and restart | Done | M2 Timers | CT-011 | CT-004, CT-005 |
 | [CT-007](tickets/ct-007-bundled-offline-city-list-and-search.md) | Bundled offline city list and search | Done | M3 World clocks | CT-008 | none |
 | [CT-008](tickets/ct-008-add-and-remove-world-clocks.md) | Add and remove world clocks | Done | M3 World clocks | CT-011 | CT-001, CT-002, CT-007 |
-| [CT-009](tickets/ct-009-tray-close-to-tray-single-instance-and-start-with-windows.md) | Tray, close to tray, single instance and start with Windows | In Review | M1 Walking skeleton | CT-011 | CT-001 |
+| [CT-009](tickets/ct-009-tray-close-to-tray-single-instance-and-start-with-windows.md) | Tray, close to tray, single instance and start with Windows | Done | M1 Walking skeleton | CT-011 | CT-001 |
 | [CT-010](tickets/ct-010-ci-checks-workflow-on-github-actions.md) | CI checks workflow on GitHub Actions | Done | M1 Walking skeleton | CT-011 | none |
-| [CT-011](tickets/ct-011-release-workflow-and-first-release.md) | Release workflow and v0.1.0 | Backlog | M4 Release v0.1.0 | none | CT-005, CT-006, CT-008, CT-009, CT-010 |
+| [CT-011](tickets/ct-011-release-workflow-and-first-release.md) | Release workflow and v0.1.0 | In Review | M4 Release v0.1.0 | none | CT-005, CT-006, CT-008, CT-009, CT-010 |

@@ -84,4 +84,4 @@ Each one is enforced by `pnpm lint` or `pnpm typecheck`. Details and rule names:
 
 ## Unverified
 Not yet run in this repo:
-- The GitHub Actions workflow and the release on a `v*` tag
+- The release workflow on a `v*` tag; Checks is verified on GitHub (ADR 0022)

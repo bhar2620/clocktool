@@ -1,7 +1,7 @@
 ---
 id: CT-011
 title: Release workflow and v0.1.0
-status: Backlog
+status: In Review
 milestone: M4 Release v0.1.0
 blocks: []
 blocked_by: [CT-005, CT-006, CT-008, CT-009, CT-010]
@@ -38,3 +38,6 @@ One session after its blockers are Done.
 
 ## Progress
 2026-12-10. `.github/workflows/release.yml` exists from kickoff phase 11: a `v*` tag reruns Checks, fails if the tag differs from the app version, and publishes the NSIS installer with tauri-action. Tags `v0.0.x` are marked prerelease. The app is at 0.0.1 for the skeleton release; this ticket raises it to 0.1.0. A local `pnpm tauri build` produced `ClockTool_0.0.1_x64-setup.exe`, 1.65 MiB, with Publisher Antarya Technologies in the uninstall registry key.
+
+## Progress
+2026-12-11. Version 0.1.0 is on main at a61419f and Checks passed. The local NSIS build installed and ran correctly for the current user. Left: push tag v0.1.0, which the release workflow turns into a public GitHub Release. The automated session was not permitted to publish it.
