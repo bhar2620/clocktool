@@ -19,3 +19,4 @@
 | 0015 | [Chime is played by the app, not the toast](0015-chime-played-by-app.md) | Accepted |
 | 0016 | [12 or 24 hour format read from Windows](0016-time-format-from-windows.md) | Accepted |
 | 0017 | [Code conventions enforced by lint](0017-code-conventions-enforced-by-lint.md) | Accepted |
+| 0018 | [City dataset: GeoNames, population 100,000 and above](0018-city-dataset-geonames.md) | Accepted |

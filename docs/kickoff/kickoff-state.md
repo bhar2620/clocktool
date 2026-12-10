@@ -9,8 +9,8 @@
 - [x] 6. Repo setup (install, Vitest, cargo test and WebdriverIO e2e all run and pass 2026-12-10)
 - [x] 7. Conventions and lint (ADR 0017; every rule failed on a bad sample; samples deleted with permission; lint clean)
 - [x] 8. Project CLAUDE.md (pnpm verify run 2026-12-10, exit 0, 139-line log clean)
-- [ ] 9. Repo layout preview (published, awaiting agreement)
-- [ ] 10. Backlog and tracker
+- [x] 9. Repo layout preview (approved 2026-12-10)
+- [x] 10. Backlog and tracker (local markdown in docs/backlog; 11 tickets; CT-001, CT-002, CT-007, CT-010 Ready; public repo github.com/bhar2620/clocktool created, nothing pushed)
 - [ ] 11. Running skeleton and first deploy
 
 ## Intake answers
