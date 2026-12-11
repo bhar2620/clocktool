@@ -25,3 +25,4 @@
 | 0021 | [Isolated runs skip the lock and use their own WebView2 profile](0021-isolated-runs-skip-lock-and-own-webview-profile.md) | Accepted |
 | 0022 | [Run the Checks workflow on windows-2022](0022-ci-checks-runner-image.md) | Accepted |
 | 0023 | [License the code under MIT](0023-license-mit.md) | Accepted |
+| 0024 | [Set the installer's company name through an NSIS hooks file](0024-installer-company-name-through-hooks.md) | Accepted |
