@@ -24,3 +24,4 @@
 | 0020 | [Chime through Windows PlaySound](0020-chime-through-playsound.md) | Accepted |
 | 0021 | [Isolated runs skip the lock and use their own WebView2 profile](0021-isolated-runs-skip-lock-and-own-webview-profile.md) | Accepted |
 | 0022 | [Run the Checks workflow on windows-2022](0022-ci-checks-runner-image.md) | Accepted |
+| 0023 | [License the code under MIT](0023-license-mit.md) | Accepted |

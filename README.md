@@ -67,8 +67,10 @@ Built with Tauri 2, React 19, TypeScript, Tailwind CSS and Rust. The Rust core o
 
 Pushing a version tag such as `v0.1.0` runs every check on GitHub Actions, builds the installer and publishes it as a GitHub Release. The tag must match the version in `src-tauri/tauri.conf.json`.
 
+## License
+
+ClockTool is released under the [MIT License](LICENSE). Copyright (c) 2026 Antarya Technologies.
+
 ## Credits
 
-City data from [GeoNames](https://www.geonames.org/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-Copyright Antarya Technologies. All rights reserved.
+City data from [GeoNames](https://www.geonames.org/), licensed separately under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
