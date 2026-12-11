@@ -11,7 +11,7 @@
 - [x] 8. Project CLAUDE.md (pnpm verify run 2026-12-10, exit 0, 139-line log clean)
 - [x] 9. Repo layout preview (approved 2026-12-10)
 - [x] 10. Backlog and tracker (local markdown in docs/backlog; 11 tickets; CT-001, CT-002, CT-007, CT-010 Ready; public repo github.com/bhar2620/clocktool created, nothing pushed)
-- [ ] 11. Running skeleton and first deploy
+- [x] 11. Running skeleton and first deploy (v0.1.0 released 2026-12-11)
 
 ## Intake answers
 - Description: Windows clock app that runs on startup, with multiple named timers and user-added world clocks. Simple, classy, professional design on a white background.

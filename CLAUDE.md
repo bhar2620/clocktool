@@ -83,5 +83,5 @@ Each one is enforced by `pnpm lint` or `pnpm typecheck`. Details and rule names:
 - Kickoff state: `docs/kickoff/kickoff-state.md`
 
 ## Unverified
-Not yet run in this repo:
-- The release workflow on a `v*` tag; Checks is verified on GitHub (ADR 0022)
+Not yet checked by a person:
+- Hearing the chime and seeing the toast on screen. The release workflow and Checks are verified on GitHub: v0.1.0 published by Release run 48676358715 (ADR 0022).
