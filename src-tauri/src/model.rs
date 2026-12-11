@@ -58,21 +58,24 @@ impl Default for StoredData {
     }
 }
 
-/// What the UI draws from: the saved data plus the Windows 12 or 24 hour setting (ADR 0016).
+/// What the UI draws from: the saved data, the Windows 12 or 24 hour setting (ADR 0016)
+/// and the ids of finished timers still ringing (ADR 0026).
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct StateView {
     pub timers: Vec<Timer>,
     pub clocks: Vec<Clock>,
     pub hour12: bool,
+    pub ringing: Vec<String>,
 }
 
 impl StateView {
-    pub fn from_data(data: &StoredData, hour12: bool) -> Self {
+    pub fn from_data(data: &StoredData, hour12: bool, ringing: Vec<String>) -> Self {
         Self {
             timers: data.timers.clone(),
             clocks: data.clocks.clone(),
             hour12,
+            ringing,
         }
     }
 }

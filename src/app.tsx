@@ -43,7 +43,7 @@ export function App() {
 
       <main className="grid min-h-0 flex-1 grid-cols-1 wide:grid-cols-2 wide:divide-x wide:divide-line">
         <SectionPanel title="Timers" isVisibleWhenNarrow={activeSection === "timers"}>
-          {view ? <TimerSection timers={view.timers} hour12={view.hour12} run={run} onError={setError} /> : null}
+          {view ? <TimerSection timers={view.timers} ringing={view.ringing} hour12={view.hour12} run={run} onError={setError} /> : null}
         </SectionPanel>
         <SectionPanel title="World clocks" isVisibleWhenNarrow={activeSection === "clocks"}>
           {view ? <ClockSection clocks={view.clocks} hour12={view.hour12} run={run} onError={setError} /> : null}

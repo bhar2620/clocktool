@@ -33,7 +33,8 @@ pub fn toast_text(timer: &Timer, moment: Moment, hour12: bool) -> (String, Strin
     }
 }
 
-/// One toast per finished timer, then one chime for the whole batch.
+/// One toast per finished timer. Timers found finished at launch get one chime for the
+/// batch; a live finish rings through the alarm instead (ADR 0026).
 pub fn announce(app: &AppHandle, finished: &[Timer], moment: Moment, hour12: bool) {
     for timer in finished {
         let (title, body) = toast_text(timer, moment, hour12);
@@ -42,7 +43,7 @@ pub fn announce(app: &AppHandle, finished: &[Timer], moment: Moment, hour12: boo
         }
         log::info!("{title}");
     }
-    if !finished.is_empty() {
+    if moment == Moment::WhileClosed && !finished.is_empty() {
         play_chime(chrono::Utc::now().timestamp_millis());
     }
 }

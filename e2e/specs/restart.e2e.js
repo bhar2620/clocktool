@@ -28,6 +28,8 @@ describe("After a restart", () => {
     expect(laundry).toBeGreaterThan(30);
     await expect(timerButton("Laundry", "Pause")).toBeDisplayed();
     await waitForText(timerTime("Kettle"), /^Done at /u, 3000);
+    // Ended while closed: it chimed once at launch and does not keep ringing (ADR 0026).
+    await expect(timerButton("Kettle", "Start")).toBeDisplayed();
     await expect(timerTime("Bread")).toHaveText(pausedBread);
     await expect(timerButton("Bread", "Resume")).toBeDisplayed();
   });

@@ -25,12 +25,17 @@ export interface StateView {
   timers: Timer[];
   clocks: Clock[];
   hour12: boolean;
+  /** Ids of finished timers whose chime is still repeating (ADR 0026). */
+  ringing: string[];
 }
 
 export const commands = {
   getState: () => invoke<StateView>("get_state"),
   createTimer: (name: string, durationMilliseconds: number) =>
     invoke<StateView>("create_timer", { name, durationMilliseconds }),
+  startQuickTimer: (durationMilliseconds: number) => invoke<StateView>("start_quick_timer", { durationMilliseconds }),
+  /** Stop one timer's ringing, or every timer's when no id is given. */
+  stopRinging: (id?: string) => invoke<StateView>("stop_ringing", { id: id ?? null }),
   deleteTimer: (id: string) => invoke<StateView>("delete_timer", { id }),
   startTimer: (id: string) => invoke<StateView>("start_timer", { id }),
   pauseTimer: (id: string) => invoke<StateView>("pause_timer", { id }),

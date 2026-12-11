@@ -3,7 +3,7 @@ use tauri::{AppHandle, State};
 
 use crate::app_state::AppState;
 use crate::clocks;
-use crate::engine::{now, publish};
+use crate::engine::{now, publish, stop_ringing as stop_alarm};
 use crate::model::{Clock, StateView, StoredData};
 use crate::timers;
 
@@ -29,8 +29,25 @@ pub fn create_timer(app: AppHandle, state: State<'_, AppState>, name: String, du
     })
 }
 
+/// Create a timer named for the user and start it at once, in one save.
+#[tauri::command]
+pub fn start_quick_timer(app: AppHandle, state: State<'_, AppState>, duration_milliseconds: i64) -> CommandResult {
+    let timer = timers::create_quick(state.next_id("timer"), duration_milliseconds, now())?;
+    apply(&app, &state, |data| {
+        data.timers.push(timer);
+        Ok(())
+    })
+}
+
+/// Stop one ringing timer, or every ringing timer when `id` is None (ADR 0026).
+#[tauri::command]
+pub fn stop_ringing(app: AppHandle, id: Option<String>) -> CommandResult {
+    stop_alarm(&app, id.as_deref())
+}
+
 #[tauri::command]
 pub fn delete_timer(app: AppHandle, state: State<'_, AppState>, id: String) -> CommandResult {
+    state.with_alarm(|alarm| alarm.stop(Some(&id)))?;
     apply(&app, &state, |data| {
         let before = data.timers.len();
         data.timers.retain(|timer| timer.id != id);
@@ -43,6 +60,7 @@ pub fn delete_timer(app: AppHandle, state: State<'_, AppState>, id: String) -> C
 
 #[tauri::command]
 pub fn start_timer(app: AppHandle, state: State<'_, AppState>, id: String) -> CommandResult {
+    state.with_alarm(|alarm| alarm.stop(Some(&id)))?;
     apply(&app, &state, |data| timers::start(timers::find_mut(&mut data.timers, &id)?, now()))
 }
 
@@ -53,6 +71,7 @@ pub fn pause_timer(app: AppHandle, state: State<'_, AppState>, id: String) -> Co
 
 #[tauri::command]
 pub fn reset_timer(app: AppHandle, state: State<'_, AppState>, id: String) -> CommandResult {
+    state.with_alarm(|alarm| alarm.stop(Some(&id)))?;
     apply(&app, &state, |data| {
         timers::reset(timers::find_mut(&mut data.timers, &id)?);
         Ok(())

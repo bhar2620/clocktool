@@ -3,11 +3,14 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Mutex, MutexGuard};
 
+use crate::alarm::Alarm;
 use crate::model::{StateView, StoredData};
 use crate::store;
 
 pub struct AppState {
     data: Mutex<StoredData>,
+    /// Always locked after `data`, never before, so the two locks cannot deadlock.
+    alarm: Mutex<Alarm>,
     path: PathBuf,
     hour12: bool,
     counter: AtomicU64,
@@ -17,6 +20,7 @@ impl AppState {
     pub fn new(data: StoredData, path: PathBuf, hour12: bool) -> Self {
         Self {
             data: Mutex::new(data),
+            alarm: Mutex::new(Alarm::default()),
             path,
             hour12,
             counter: AtomicU64::new(0),
@@ -33,7 +37,17 @@ impl AppState {
 
     pub fn view(&self) -> Result<StateView, String> {
         let guard = self.lock()?;
-        Ok(StateView::from_data(&guard, self.hour12))
+        Ok(StateView::from_data(&guard, self.hour12, self.ringing_ids()?))
+    }
+
+    fn ringing_ids(&self) -> Result<Vec<String>, String> {
+        self.with_alarm(|alarm| alarm.ids())
+    }
+
+    /// Use the alarm alone. The closure must not touch the data, to keep the lock order.
+    pub fn with_alarm<T>(&self, use_alarm: impl FnOnce(&mut Alarm) -> T) -> Result<T, String> {
+        let mut alarm = self.alarm.lock().map_err(|_| "ClockTool's alarm is unavailable.".to_string())?;
+        Ok(use_alarm(&mut alarm))
     }
 
     pub fn read<T>(&self, look: impl FnOnce(&StoredData) -> T) -> Result<T, String> {
@@ -49,7 +63,7 @@ impl AppState {
         let result = change(&mut next)?;
         store::save(&self.path, &next)?;
         *guard = next;
-        Ok((result, StateView::from_data(&guard, self.hour12)))
+        Ok((result, StateView::from_data(&guard, self.hour12, self.ringing_ids()?)))
     }
 
     pub fn next_id(&self, prefix: &str) -> String {

@@ -7,16 +7,18 @@ import type { RunCommand } from "../state/use-app-state";
 import { localZone } from "../time/format-clock";
 import { useNow } from "../time/use-now";
 import { AddTimerDialog } from "./add-timer-dialog";
+import { QuickTimerBox } from "./quick-timer-box";
 import { TimerRow } from "./timer-row";
 
 interface TimerSectionProperties {
   timers: Timer[];
+  ringing: string[];
   hour12: boolean;
   run: RunCommand;
   onError: (message: string) => void;
 }
 
-export function TimerSection({ timers, hour12, run, onError }: TimerSectionProperties) {
+export function TimerSection({ timers, ringing, hour12, run, onError }: TimerSectionProperties) {
   const now = useNow();
   const [isAdding, setIsAdding] = useState(false);
   const [pendingDelete, setPendingDelete] = useState<Timer>();
@@ -35,6 +37,7 @@ export function TimerSection({ timers, hour12, run, onError }: TimerSectionPrope
 
   return (
     <>
+      <QuickTimerBox run={run} />
       {timers.length === 0 ? (
         <EmptyState
           title="No timers yet"
@@ -46,7 +49,12 @@ export function TimerSection({ timers, hour12, run, onError }: TimerSectionPrope
         <>
           <ul aria-label="Timers">
             {timers.map((timer) => (
-              <TimerRow key={timer.id} timer={timer} display={display} run={runReporting} onDelete={setPendingDelete} />
+              <TimerRow
+                key={timer.id}
+                timer={timer}
+                display={display}
+                isRinging={ringing.includes(timer.id)}
+                run={runReporting} onDelete={setPendingDelete} />
             ))}
           </ul>
           <div>

@@ -26,3 +26,5 @@
 | 0022 | [Run the Checks workflow on windows-2022](0022-ci-checks-runner-image.md) | Accepted |
 | 0023 | [License the code under MIT](0023-license-mit.md) | Accepted |
 | 0024 | [Set the installer's company name through an NSIS hooks file](0024-installer-company-name-through-hooks.md) | Accepted |
+| 0025 | [Quick timer box and a floating widget window](0025-quick-timer-and-floating-widget.md) | Accepted |
+| 0026 | [Finished timers ring until stopped, for 10 minutes at most](0026-ring-until-stopped.md) | Accepted |

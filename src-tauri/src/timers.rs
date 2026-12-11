@@ -5,6 +5,8 @@ use crate::model::{Timer, TimerState};
 pub const NAME_MAX_CHARACTERS: usize = 40;
 pub const DURATION_MIN_MILLISECONDS: i64 = 1_000;
 pub const DURATION_MAX_MILLISECONDS: i64 = (99 * 3_600 + 59 * 60 + 59) * 1_000;
+/// The name a quick timer gets, since the quick timer box asks only for a duration.
+pub const QUICK_TIMER_NAME: &str = "Quick timer";
 
 pub fn validate_name(name: &str) -> Result<String, String> {
     let trimmed = name.trim();
@@ -35,6 +37,13 @@ pub fn create(id: String, name: &str, duration_milliseconds: i64) -> Result<Time
         duration_milliseconds: validate_duration(duration_milliseconds)?,
         state: TimerState::Idle,
     })
+}
+
+/// A quick timer: named for the user and already running, saved in one step.
+pub fn create_quick(id: String, duration_milliseconds: i64, now: i64) -> Result<Timer, String> {
+    let mut timer = create(id, QUICK_TIMER_NAME, duration_milliseconds)?;
+    start(&mut timer, now)?;
+    Ok(timer)
 }
 
 /// Start an idle or done timer from its full duration, or resume a paused one.
@@ -126,6 +135,20 @@ mod tests {
 
         reset(&mut timer);
         assert_eq!(timer.state, TimerState::Idle);
+    }
+
+    #[test]
+    fn quick_timer_is_named_and_already_running() {
+        let timer = create_quick("q1".into(), 300_000, 1_000).unwrap();
+        assert_eq!(timer.name, QUICK_TIMER_NAME);
+        assert_eq!(timer.duration_milliseconds, 300_000);
+        assert_eq!(timer.state, TimerState::Running { ends_at: 301_000 });
+    }
+
+    #[test]
+    fn quick_timer_rejects_out_of_range_durations() {
+        assert!(create_quick("q1".into(), 999, 0).is_err());
+        assert!(create_quick("q1".into(), DURATION_MAX_MILLISECONDS + 1, 0).is_err());
     }
 
     #[test]

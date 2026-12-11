@@ -63,8 +63,16 @@ describe("Named timers", () => {
     await timerButton("Quick", "Start").click();
     await waitForText(timerTime("Quick"), /^Done at /u, 6000);
     expect(Date.now() - startedAt).toBeLessThan(4500);
-    await expect(timerButton("Quick", "Start")).toBeDisplayed();
     await expect($('button[aria-label="Reset Quick"]')).toBeDisplayed();
+  });
+
+  it("keeps ringing until Stop, then offers Start again", async () => {
+    await expect(timerButton("Quick", "Stop")).toBeDisplayed();
+    await browser.pause(3500);
+    await expect(timerButton("Quick", "Stop")).toBeDisplayed();
+    await timerButton("Quick", "Stop").click();
+    await expect(timerButton("Quick", "Start")).toBeDisplayed();
+    await expect(timerTime("Quick")).toHaveText(/^Done at /u);
   });
 
   it("resets a finished timer to its full duration", async () => {

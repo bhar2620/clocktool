@@ -7,18 +7,24 @@ import { describeTimer, type DisplayOptions, type TimerAction } from "./timer-di
 interface TimerRowProperties {
   timer: Timer;
   display: DisplayOptions;
+  isRinging: boolean;
   run: RunCommand;
   onDelete: (timer: Timer) => void;
 }
 
-function actionCommand(action: TimerAction, id: string) {
+function actionCommand(action: TimerAction | "Stop", id: string) {
+  if (action === "Stop") {
+    return () => commands.stopRinging(id);
+  }
   return action === "Pause" ? () => commands.pauseTimer(id) : () => commands.startTimer(id);
 }
 
 // Fixed columns: name, right-aligned time, then a 100 px action and two 40 px icon slots.
-export function TimerRow({ timer, display, run, onDelete }: TimerRowProperties) {
+export function TimerRow({ timer, display, isRinging, run, onDelete }: TimerRowProperties) {
   const view = describeTimer(timer, display);
-  const isQuiet = view.action === "Pause";
+  // A ringing timer's action slot stops the chime; it keeps the same width (ADR 0026).
+  const action = isRinging ? "Stop" : view.action;
+  const isQuiet = action === "Pause";
 
   return (
     <li
@@ -38,9 +44,9 @@ export function TimerRow({ timer, display, run, onDelete }: TimerRowProperties) 
         <Button
           variant={isQuiet ? "quiet" : "primary"}
           className="w-[100px] px-0"
-          onClick={() => void run(actionCommand(view.action, timer.id))}
+          onClick={() => void run(actionCommand(action, timer.id))}
         >
-          {view.action}
+          {action}
         </Button>
         {view.canReset ? (
           <IconButton icon="reset" label={`Reset ${timer.name}`} onClick={() => void run(() => commands.resetTimer(timer.id))} />

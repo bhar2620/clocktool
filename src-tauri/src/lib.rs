@@ -1,3 +1,4 @@
+pub mod alarm;
 pub mod app_state;
 pub mod clocks;
 pub mod commands;
@@ -9,6 +10,7 @@ pub mod store;
 pub mod time_format;
 pub mod timers;
 pub mod tray;
+pub mod widget;
 
 use tauri::{App, AppHandle, Manager, WindowEvent};
 use tauri_plugin_autostart::{MacosLauncher, ManagerExt};
@@ -40,6 +42,8 @@ pub fn run() -> tauri::Result<()> {
         .invoke_handler(tauri::generate_handler![
             commands::get_state,
             commands::create_timer,
+            commands::start_quick_timer,
+            commands::stop_ringing,
             commands::delete_timer,
             commands::start_timer,
             commands::pause_timer,
@@ -69,6 +73,7 @@ fn setup(app: &mut App) -> Result<(), String> {
 
     let hour12 = time_format::windows_uses_twelve_hour();
     app.manage(AppState::new(data, path, hour12));
+    app.manage(widget::WebviewProfile(data_folder::webview_folder(&folder, is_isolated())));
     notifier::announce(&handle, &missed, Moment::WhileClosed, hour12);
 
     create_main_window(&handle, &folder).map_err(|error| error.to_string())?;
