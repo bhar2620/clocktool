@@ -6,7 +6,7 @@ ClockTool is a small, quiet Windows app for named countdown timers and world clo
 
 [**Download the latest release**](https://github.com/bhar2620/clocktool/releases/latest)
 
-![ClockTool main window with four timers and four world clocks](docs/images/main-window.png)
+![ClockTool main window with the quick timer box, four timers and four world clocks](docs/images/main-window.png)
 
 ## Features
 
