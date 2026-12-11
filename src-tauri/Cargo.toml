@@ -1,6 +1,6 @@
 [package]
 name = "clocktool"
-version = "0.1.1"
+version = "0.2.0"
 description = "ClockTool: named timers and world clocks. A Product of Antarya Technologies."
 authors = ["Antarya Technologies"]
 license = "MIT"

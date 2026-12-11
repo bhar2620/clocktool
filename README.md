@@ -13,8 +13,14 @@ ClockTool is a small, quiet Windows app for named countdown timers and world clo
 **Named timers**
 - Keep as many timers as you like, each with its own name, such as Tea, Laundry or Stretch break.
 - Start, pause, resume, reset and delete each one. Several can run at once.
-- When a timer ends you get a Windows notification with its name and a chime, even with the window hidden in the tray. ClockTool plays the chime itself, so Focus assist does not silence it.
+- When a timer ends you get a Windows notification with its name, and the chime rings every few seconds until you stop it, for up to 10 minutes. This works even with the window hidden in the tray. ClockTool plays the chime itself, so Focus assist does not silence it.
+- Stop a ringing timer with its Stop button, a click on the floating alarm clock, or "Stop alarm" in the tray menu.
 - Timers survive a restart. A timer that ended while your PC was off tells you when it finished.
+
+**Quick timer**
+- Type just a duration and press Enter, no name needed. `5` means 5 minutes; `90s`, `1h30m`, `10:00` and `1:30:00` work too.
+- Use the quick timer box in the main window, or the floating alarm clock: a tiny clock that stays on top of your desktop. Turn it on with "Quick timer widget" in the tray menu.
+- The floating clock shows the time left as a blue arc and shakes when the timer ends. Drag it to move it; right-click hides it.
 
 **World clocks**
 - Search more than 6,000 cities offline and add a clock for each place you care about.
