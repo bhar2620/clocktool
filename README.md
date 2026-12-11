@@ -22,6 +22,8 @@ ClockTool is a small, quiet Windows app for named countdown timers and world clo
 - Use the quick timer box in the main window, or the floating alarm clock: a tiny clock that stays on top of your desktop. Turn it on with "Quick timer widget" in the tray menu.
 - The floating clock shows the time left as a blue arc and shakes when the timer ends. Drag it to move it; right-click hides it.
 
+<img src="docs/images/quick-timer-widget.png" alt="The floating alarm clock widget counting down a quick timer, with the blue arc showing the time left" width="160">
+
 **World clocks**
 - Search more than 6,000 cities offline and add a clock for each place you care about.
 - Each clock shows the local time, the difference from your time, and the weekday when it differs from yours.
@@ -43,7 +45,7 @@ ClockTool is a small, quiet Windows app for named countdown timers and world clo
 2. Run it. It installs for your Windows user only and needs no admin rights.
 3. ClockTool opens, and from then on starts with Windows in the tray.
 
-The installer is not code-signed yet, so Windows SmartScreen may say it protected your PC. Choose **More info**, then **Run anyway**.
+The installer is not code-signed, so Windows SmartScreen may say it protected your PC and show "Unknown publisher". Choose **More info**, then **Run anyway**.
 
 Requirements: Windows 10 or 11, 64-bit. ClockTool uses the Microsoft Edge WebView2 runtime, which ships with Windows 11 and current Windows 10. If it is missing, the installer downloads it, which needs an internet connection.
 
